@@ -1,5 +1,5 @@
 ---
-name: catchup-session
+name: catch-up-session
 description: 新規セッション開始時や、しばらく間が空いた後の再開時に、やり取りを始める前にプロジェクトのドキュメント（CLAUDE.md、project-architecture.md、project-structure.md、plans、tasks）とメモリーを読み返してコンテキストを埋め戻し、現状サマリーを報告する。「コンテキストを戻して」「状況を思い出して」「続きから再開」といった発言でも利用する。
 ---
 
