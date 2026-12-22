@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """プランファイル内のファイルリンクを検証する
 
-使い方: python3 -I check_links.py <プランファイルの絶対パス> [--show]
+使い方: python3 -I check_links.py [プランファイルのパス] [--show]
+  パスを省略すると、~/.claude/plans/ の最終更新が最新の .md を対象にする。相対パスは絶対パスに直して扱う
 
 書式のルール（画面ごとの実測結果。承認ダイアログは絶対パス、IDEは相対パスのMarkdownリンクだけが開ける）:
   - 正本（~/.claude/plans/ 直下。承認ダイアログで見る）: [名前](/絶対パス#L開始-L終了)
@@ -15,14 +16,34 @@
   - --show: アンカーの先頭行の内容を表示（意図した行を指しているかの目視確認用）
   - コードブロック・インラインコード内は「書式の例」なので対象外
   - http:// など `://` を含むURLは対象外
-終了コード: 0=すべてOK / 1=NGあり
+終了コード: 0=すべてOK / 1=NGあり / 2=使い方の誤り（引数が2つ以上・ファイルが存在しない・最新ファイルが見つからない）
 """
 import os
 import re
 import sys
 
-plan = sys.argv[1]
+args = [a for a in sys.argv[1:] if a != "--show"]
+if len(args) > 1:
+    print("使い方: python3 -I check_links.py [プランファイルのパス] [--show]")
+    sys.exit(2)
+
+if args:
+    plan = os.path.abspath(args[0])
+else:
+    # 引数なし: ~/.claude/plans/ の最終更新が最新の .md を対象にする
+    plans_dir = os.path.expanduser("~/.claude/plans")
+    cands = [os.path.join(plans_dir, f) for f in os.listdir(plans_dir) if f.endswith(".md")] if os.path.isdir(plans_dir) else []
+    if not cands:
+        print("対象のプランファイルがありません:", plans_dir)
+        sys.exit(2)
+    plan = max(cands, key=os.path.getmtime)
+    print("対象(最新のプランファイル):", plan)
+
 show = "--show" in sys.argv
+if not os.path.isfile(plan):
+    print("ファイルが存在しません:", plan)
+    sys.exit(2)
+
 base = os.path.dirname(plan)
 is_master = os.path.realpath(base) == os.path.realpath(os.path.expanduser("~/.claude/plans"))
 text = open(plan, encoding="utf-8").read()

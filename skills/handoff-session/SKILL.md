@@ -1,6 +1,6 @@
 ---
 name: handoff-session
-description: Claude Codeのセッションを、別のClaude(別ブラウザプロファイル・別アカウント・iPhoneアプリ)へコピペで引き継ぐための handoff.md を作る、または別のClaudeから戻ってきた更新版メモを取り込んで続きから再開する。関連コードや資料の原文抜粋も含める。「/handoff-session」「引き継ぎ」「handoff」「handoff.md」「別のアカウントで続けたい」「iPhoneで続きをやりたい」「ここまでをまとめて」「続きから再開」といった発言があれば、スキル名を明示されなくてもこのスキルを利用できる。
+description: Claude Codeのセッションを、別のClaude(別ブラウザプロファイル・別アカウント・iPhoneアプリ)へコピペで引き継ぐための handoff.md を作る、または別のClaudeから戻ってきた更新版メモを取り込んで続きから再開する。関連コードや資料の原文抜粋も含める。「/handoff-session」「引き継ぎ」「handoff」「handoff.md」「別のアカウントで続けたい」「iPhoneで続きをやりたい」「ここまでをまとめて」といった発言や、別のClaudeから戻ってきたメモが貼られた場合は、スキル名を明示されなくてもこのスキルを利用できる。メモが無い一般的な再開には catch-up-session を使う。
 ---
 
 # handoff-session — コピペで引き継ぐセッションメモ
@@ -109,7 +109,7 @@ Session From: <Claude.ai / Claude Code (Mac / Win / VSCode)>
 ````
 
 書き方の方針:
-- 本文(指示ブロックと抜粋を除く)は**簡潔に**。1,500 字前後を目安にする(スマホでも貼って読める量)。
+- 本文(指示ブロックと抜粋を除く)は、スマホで貼って読み通せる量にまとめる。決定事項と却下した案の理由は省かない。
 - 抜粋は本文とは別枠。必要な部分のみで、全体コピーはしない。量が膨らむ場合は優先度の高い順に残す。
 - 貼り付け先の Claude はリポジトリを見られない前提で、変更の意図が分かる書き方にする。
 
@@ -127,9 +127,10 @@ Session From: <Claude.ai / Claude Code (Mac / Win / VSCode)>
 ### 5. クリップボードに入れて案内する
 
 1. クリップボードコピーの実行。コマンドがなければ省略し、ファイルパスを案内する。
-   - macOS: `$ pbcopy < handoff.md`
-   - windows (PowerShell): `Get-Content -Raw -Encoding UTF8 handoff.md | Set-Clipboard`
-      - `clip < handoff.md` は日本語が文字化けするため使わない。必ず `-Encoding UTF8` を付けた `Set-Clipboard` を使う。
+   - `<保存先>` は手順3で実際に作成したパス(`.claude/handoff.md` または `handoff.md`)に置き換える。
+   - macOS: `pbcopy < "<保存先>"`
+   - windows (PowerShell): `Get-Content -Raw -Encoding UTF8 "<保存先>" | Set-Clipboard`
+      - `clip` は日本語が文字化けするため使わない。必ず `-Encoding UTF8` を付けた `Set-Clipboard` を使う。
    - コマンドの実行が拒否された場合(ポリシー・権限など)は、**コピーできていないこと**を明記し、ファイルパスを案内する。
 
 2. ユーザーに次を簡潔に伝える。

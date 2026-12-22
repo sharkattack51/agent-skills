@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Skill(check-plan-links)",
+      "Skill(check-plan-links *)"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=\"./.claude/tasks/lessons.md\"; [ -f \"$f\" ] && jq -Rs --arg name \"SessionStart\" '{hookSpecificOutput:{hookEventName:$name,additionalContext:.}}' < \"$f\" || true",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}
